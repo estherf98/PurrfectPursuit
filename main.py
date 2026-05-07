@@ -1,5 +1,4 @@
 from gamelib import*
-from Snippets import*
 game = Game(1000,700,"Purrfect Pursuit")
 background = Image("./images/BlueWallpaper.webp",game)
 
@@ -104,11 +103,6 @@ Defeat.visible = False
 GameWin = Image("images/gamewin.png", game)
 GameWin.moveTo(500, 323)
 GameWin.visible = False
-
-#Music
-bossMusic = Sound("music/BackToMe_boss.wav", 0)
-gameMusic = Sound("music/NoOneNoticed_gameplay.wav", 1)
-openingMusic = Sound("music/ShowMeHow_opening.wav", 2)
 
 #Grey cat controls
 def greycatcontrol():
@@ -325,7 +319,7 @@ while not game.over:
     if keys.Pressed[K_z]:
         HowtoPlay.visible = False
         
-    openingMusic.play()
+
     cursor.moveTo(mouse.x,mouse.y)
     cursor.draw()
     game.update(30)
@@ -365,7 +359,7 @@ while not game.over:
     orangecatcontrols()
     greycatcontrol()
     GrayCatjumping()
-    gameMusic.play()
+
 
 
     if GrayCat.collidedWith(MouseOpenning):
@@ -572,7 +566,6 @@ while not game.over:
     game.processInput()
     background.draw()
     MouseOpenning.draw()
-    bossMusic.play()
 
     greycatcontrol()
     orangecatcontrols()
